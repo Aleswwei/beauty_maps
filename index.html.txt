@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карта лица — Beauty & Health Studio</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8f2ec;
+      color: #3d2e24;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 14px 28px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    p {
+      font-size: 13px;
+      color: #7c6556;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .card {
+      background: #fffaf5;
+      border-radius: 24px;
+      padding: 16px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 10px 28px rgba(92, 64, 43, 0.08);
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .zone {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .zone:hover, .zone:active {
+      transform: scale(1.1);
+    }
+    .zone circle {
+      fill: rgba(176, 122, 82, 0.24);
+      stroke: #9e6840;
+      stroke-width: 2;
+    }
+    .zone text {
+      font-size: 11px;
+      font-weight: 600;
+      fill: #3d2e24;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #8f7766;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Интерактивная карта лица</h1>
+  <p>Нажмите прямо на нужную зону лица или шеи</p>
+
+  <div class="card">
+    <svg viewBox="0 0 320 410" xmlns="http://w3.org">
+      <!-- Мягкий фон -->
+      <rect width="320" height="410" rx="18" fill="#f5ebe1" />
+
+      <!-- Волосы (силуэт) -->
+      <path d="M68 165 C62 72, 108 32, 160 32 C212 32, 258 72, 252 165 C250 205, 240 232, 228 248 L92 248 C80 232, 70 205, 68 165 Z"
+            fill="#d9c3b0" />
+
+      <!-- Шея и плечи -->
+      <path d="M126 286 L122 342 C96 350, 62 364, 44 396 L276 396 C258 364, 224 350, 198 342 L194 286 Z"
+            fill="#f1dfd0" stroke="#9e7b62" stroke-width="1.8" />
+
+      <!-- Овал лица -->
+      <path d="M96 142 C96 86, 124 62, 160 62 C196 62, 224 86, 224 142 C224 218, 196 292, 160 292 C124 292, 96 218, 96 142 Z"
+            fill="#f6e7d9" stroke="#8e6b52" stroke-width="2" />
+
+      <!-- Уши -->
+      <path d="M96 156 C84 156, 84 196, 98 196" fill="#f1dfd0" stroke="#8e6b52" stroke-width="1.8" />
+      <path d="M224 156 C236 156, 236 196, 222 196" fill="#f1dfd0" stroke="#8e6b52" stroke-width="1.8" />
+
+      <!-- Брови -->
+      <path d="M114 142 Q130 133 146 140" fill="none" stroke="#6e503c" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M174 140 Q190 133 206 142" fill="none" stroke="#6e503c" stroke-width="2.4" stroke-linecap="round" />
+
+      <!-- Глаза -->
+      <path d="M116 158 Q130 150 144 158 Q130 165 116 158 Z" fill="#fffaf5" stroke="#6e503c" stroke-width="1.8" />
+      <circle cx="130" cy="158" r="3.8" fill="#5b4130" />
+      <path d="M176 158 Q190 150 204 158 Q190 165 176 158 Z" fill="#fffaf5" stroke="#6e503c" stroke-width="1.8" />
+      <circle cx="190" cy="158" r="3.8" fill="#5b4130" />
+
+      <!-- Нос -->
+      <path d="M160 158 L156 202 Q160 208 166 202" fill="none" stroke="#8e6b52" stroke-width="1.8" stroke-linecap="round" />
+
+      <!-- Румянец -->
+      <ellipse cx="122" cy="198" rx="16" ry="9" fill="rgba(196, 128, 102, 0.18)" />
+      <ellipse cx="198" cy="198" rx="16" ry="9" fill="rgba(196, 128, 102, 0.18)" />
+
+      <!-- Губы -->
+      <path d="M140 232 Q152 224 160 229 Q168 224 180 232 Q160 246 140 232 Z"
+            fill="#cfa08c" stroke="#8b5b49" stroke-width="1.6" />
+
+      <!-- Кликабельные зоны -->
+      <g class="zone" onclick="pickZone('forehead')">
+        <circle cx="160" cy="102" r="24" />
+        <text x="160" y="102">Лоб</text>
+      </g>
+
+      <g class="zone" onclick="pickZone('eyes')">
+        <circle cx="130" cy="164" r="19" />
+        <text x="130" y="164">Глаза</text>
+      </g>
+
+      <g class="zone" onclick="pickZone('nose')">
+        <circle cx="160" cy="192" r="18" />
+        <text x="160" y="192">Нос</text>
+      </g>
+
+      <g class="zone" onclick="pickZone('cheeks')">
+        <circle cx="200" cy="198" r="21" />
+        <text x="200" y="198">Щёки</text>
+      </g>
+
+      <g class="zone" onclick="pickZone('lips')">
+        <circle cx="160" cy="233" r="18" />
+        <text x="160" y="233">Губы</text>
+      </g>
+
+      <g class="zone" onclick="pickZone('chin')">
+        <circle cx="160" cy="268" r="22" />
+        <text x="160" y="268">Овал</text>
+      </g>
+
+      <g class="zone" onclick="pickZone('neck')">
+        <circle cx="160" cy="336" r="26" />
+        <text x="160" y="336">Шея</text>
+      </g>
+    </svg>
+    <div class="hint">После нажатия окно закроется, а бот пришлёт рекомендации и кнопку записи</div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    function pickZone(zoneKey) {
+      tg.sendData(zoneKey);
+      tg.close();
+    }
+  </script>
+</body>
+</html>

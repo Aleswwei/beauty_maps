@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карта тела — Beauty & Health Studio</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8f2ec;
+      color: #3d2e24;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px 14px 28px;
+    }
+    h1 { font-size: 20px; font-weight: 600; margin-bottom: 6px; text-align: center; }
+    p { font-size: 13px; color: #7c6556; margin-bottom: 16px; text-align: center; }
+    .card {
+      background: #fffaf5;
+      border-radius: 24px;
+      padding: 16px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 10px 28px rgba(92, 64, 43, 0.08);
+    }
+    svg { width: 100%; height: auto; display: block; }
+    .zone {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .zone:hover, .zone:active { transform: scale(1.1); }
+    .zone circle {
+      fill: rgba(176, 122, 82, 0.25);
+      stroke: #9e6840;
+      stroke-width: 2;
+    }
+    .zone text {
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: #3d2e24;
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+    .hint { margin-top: 12px; font-size: 12px; color: #8f7766; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Интерактивная карта тела</h1>
+  <p>Нажмите на зону, где чувствуете напряжение или усталость</p>
+
+  <div class="card">
+    <svg viewBox="0 0 320 460" xmlns="http://w3.org">
+      <rect width="320" height="460" rx="18" fill="#f5ebe1" />
+      <!-- Голова -->
+      <circle cx="160" cy="52" r="24" fill="#f6e7d9" stroke="#8e6b52" stroke-width="2" />
+      <!-- Шея -->
+      <rect x="148" y="76" width="24" height="22" rx="8" fill="#f1dfd0" stroke="#8e6b52" stroke-width="1.8" />
+      <!-- Торс -->
+      <path d="M112 106 C112 98, 208 98, 208 106 L196 202 L204 256 C204 268, 116 268, 116 256 L124 202 Z" fill="#f6e7d9" stroke="#8e6b52" stroke-width="2" />
+      <!-- Левая и правая руки -->
+      <path d="M112 108 L82 192 L72 252 C70 262, 84 264, 88 254 L102 198 L120 132" fill="#f1dfd0" stroke="#8e6b52" stroke-width="1.8" />
+      <path d="M208 108 L238 192 L248 252 C250 262, 236 264, 232 254 L218 198 L200 132" fill="#f1dfd0" stroke="#8e6b52" stroke-width="1.8" />
+      <!-- Ноги -->
+      <path d="M122 262 L126 352 L130 424 C130 432, 148 432, 148 424 L152 346 L156 266" fill="#f6e7d9" stroke="#8e6b52" stroke-width="1.8" />
+      <path d="M198 262 L194 352 L190 424 C190 432, 172 432, 172 424 L168 346 L164 266" fill="#f6e7d9" stroke="#8e6b52" stroke-width="1.8" />
+
+      <g class="zone" onclick="pickZone('body:neck_b')">
+        <circle cx="160" cy="92" r="20" />
+        <text x="160" y="92">ШВЗ</text>
+      </g>
+      <g class="zone" onclick="pickZone('body:shoulders')">
+        <circle cx="114" cy="124" r="22" />
+        <text x="114" y="124">Плечи</text>
+      </g>
+      <g class="zone" onclick="pickZone('body:back')">
+        <circle cx="160" cy="166" r="26" />
+        <text x="160" y="166">Спина</text>
+      </g>
+      <g class="zone" onclick="pickZone('body:arms')">
+        <circle cx="236" cy="196" r="21" />
+        <text x="236" y="196">Руки</text>
+      </g>
+      <g class="zone" onclick="pickZone('body:lower_back')">
+        <circle cx="160" cy="228" r="26" />
+        <text x="160" y="228">Поясница</text>
+      </g>
+      <g class="zone" onclick="pickZone('body:legs')">
+        <circle cx="160" cy="348" r="28" />
+        <text x="160" y="348">Ноги</text>
+      </g>
+    </svg>
+    <div class="hint">После нажатия окно закроется, а бот пришлёт рекомендации и выбор интенсивности</div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    function pickZone(payload) {
+      tg.sendData(payload);
+      tg.close();
+    }
+  </script>
+</body>
+</html>
