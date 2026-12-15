@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Карта лица — Beauty & Health Studio</title>
-  <script src="https://telegram.org"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -60,7 +59,7 @@
   <div class="sub">Нажмите на точку или подпись нужной зоны</div>
 
   <div class="card">
-    <svg viewBox="0 0 380 410" xmlns="http://w3.org">
+    <svg viewBox="0 0 380 410"
       <rect width="380" height="410" rx="18" fill="#f7efe6" />
 
       <!-- Мягкие волосы -->
@@ -155,19 +154,24 @@
     <div id="status" class="status">Выберите зону — бот сразу пришлёт рекомендации</div>
   </div>
 
-  <script>
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
+    <script>
+    const sdk = document.createElement("script");
+    sdk.src = ["https:/", "telegram.org", "js", "telegram-web-app.js"].join("/");
+    sdk.onload = function () {
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+      }
+    };
+    document.head.appendChild(sdk);
 
     function pickZone(payload, title) {
       document.getElementById("status").textContent = "Отправляем зону: " + title + "...";
-      if (tg) {
-        tg.sendData(payload);
+      if (window.Telegram && window.Telegram.WebApp) {
+        window.Telegram.WebApp.sendData(payload);
       }
     }
   </script>
+
 </body>
 </html>
